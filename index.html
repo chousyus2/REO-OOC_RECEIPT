@@ -246,7 +246,7 @@ CASHIER: No.
 
     <section class="card" id="s5">
       <h2><span class="no ghost">05</span>스티커</h2>
-      <p class="hint">내 파일에서 이미지를 골라 넣어요. 미리보기에서 끌어서 옮길 수 있어요. 스티커 이미지는 사이트에 저장되지 않아요.</p>
+      <p class="hint">내 파일에서 이미지를 골라 넣어요. 미리보기에서 끌어서 옮길 수 있어요. 배경 투명화 PNG를 추천해요.</p>
       <div id="stkset"></div>
     </section>
   </div>
@@ -255,16 +255,12 @@ CASHIER: No.
     <section class="card" id="sv">
       <div class="stage"><div id="card"></div></div>
       <div class="btns"><button class="btn pri wide" id="save" type="button">이미지 저장</button><button class="btn wide" id="copyImg" type="button">이미지 복사</button></div>
-      <p class="small">가로 1200px PNG로 저장돼요. 휴대폰에서는 저장 화면의 이미지를 길게 눌러 저장할 수 있어요.</p>
+      <p class="small">가로 1200px PNG로 바로 저장돼요.</p>
     </section>
   </div>
 </main>
 <p class="foot">NPC'S LOVE RECEIPT · REDZONE</p>
 
-<div class="modal" id="modal" hidden role="dialog" aria-label="저장된 이미지"><div class="modal-in">
-  <img id="outImg" alt="완성된 영수증 이미지">
-  <div class="btns"><a class="btn pri wide" id="dl" download="LOVE_RECEIPT.png" style="text-decoration:none;text-align:center">파일로 저장</a><button class="btn wide" id="closeModal" type="button">닫기</button></div>
-</div></div>
 <div id="toast" role="status" aria-live="polite"><span id="toastT"></span><button id="toastB" type="button" hidden></button></div>
 
 <script>
@@ -518,16 +514,16 @@ async function renderPNG(){
   return await new Promise(r=>canvas.toBlob(r,'image/png'));
 }
 let busy=false,lastURL='';
+/* 창을 띄우지 않고 바로 파일로 내려받아요 */
 $('save').onclick=async()=>{if(busy)return;busy=true;toast('이미지를 만드는 중…');
   try{const blob=await renderPNG();if(lastURL)URL.revokeObjectURL(lastURL);lastURL=URL.createObjectURL(blob);
-    $('outImg').src=lastURL;$('dl').href=lastURL;$('modal').hidden=false;$('toast').classList.remove('on')}
+    const d=new Date(),p=v=>String(v).padStart(2,'0'),a=document.createElement('a');
+    a.href=lastURL;a.download=`LOVE_RECEIPT_${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}_${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}.png`;
+    document.body.appendChild(a);a.click();a.remove();toast('이미지를 저장했어요')}
   catch(e){toast(e.message||'이미지를 만들지 못했어요')}finally{busy=false}};
 $('copyImg').onclick=async()=>{if(busy)return;busy=true;toast('이미지를 만드는 중…');
   try{const blob=await renderPNG();await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);toast('클립보드에 복사했어요')}
   catch(e){toast('이 화면에서는 복사가 막혀 있어요. "이미지 저장"을 써 주세요')}finally{busy=false}};
-$('closeModal').onclick=()=>{$('modal').hidden=true};
-$('modal').addEventListener('click',e=>{if(e.target.id==='modal')$('modal').hidden=true});
-addEventListener('keydown',e=>{if(e.key==='Escape')$('modal').hidden=true});
 
 /* ---------- 알림 ---------- */
 let tT=0;function toast(m,act,fn){$('toastT').textContent=m;const b=$('toastB');b.hidden=!act;if(act){b.textContent=act;b.onclick=()=>{fn();$('toast').classList.remove('on')}}$('toast').classList.add('on');clearTimeout(tT);tT=setTimeout(()=>$('toast').classList.remove('on'),act?6000:2600)}
