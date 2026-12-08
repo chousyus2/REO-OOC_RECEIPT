@@ -124,6 +124,7 @@ textarea::placeholder{color:#6f665e}
 .seg{display:flex;flex-wrap:wrap;gap:6px}
 .seg button{border:1px solid var(--line);background:var(--blk);border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:700;cursor:pointer;color:var(--cream2)}
 .seg button[aria-pressed=true]{background:var(--cream);border-color:var(--cream);color:var(--blk)}
+.warn{font-size:12px;font-weight:700;color:#e8798a}
 .note{font-size:12px;color:var(--mute);margin:4px 0 0}
 .note[hidden]{display:none}
 .stk-box{border:1px dashed var(--line);border-radius:10px;padding:4px 12px;margin-top:10px}
@@ -229,7 +230,7 @@ CASHIER: No.
       <h2><span class="no">02</span>OOC 결과 붙여넣기</h2>
       <p class="hint">받은 OOC 답변을 그대로 붙여 넣으면 영수증이 바로 채워져요. 앞뒤 인사말, 굵은 글씨, 번호가 섞여 있어도 괜찮아요.</p>
       <textarea id="src" spellcheck="false" aria-label="OOC 답변 붙여넣기" placeholder="■ RECEIPT&#10;제목: …&#10;이름: … × …&#10;날짜: …&#10;CASHIER: No. …&#10;품목: 품목 이름 | 금액&#10;합계: …&#10;포인트 색: #…"></textarea>
-      <div class="btns"><button class="btn cream" id="apply" type="button">영수증에 넣기</button><button class="btn" id="clearSrc" type="button">칸 비우기</button></div>
+      <div class="btns"><button class="btn cream" id="apply" type="button">영수증에 넣기</button><button class="btn" id="clearSrc" type="button" aria-describedby="clearWarn">칸 비우기</button><span class="warn" id="clearWarn">⚠ 모든 내용이 다 사라져요.</span></div>
     </section>
 
     <section class="card" id="s3">
@@ -281,12 +282,11 @@ const DEF={
   cvbg:'#1d1a1b',bgType:'solid',patColor:'#c8243c',patSize:40,blurDim:-20,blurZoom:120,
   text:'비 오는 밤 데리러 감 | 47,000\n몰래 채워 둔 냉장고 | 128,000\n생일 꽃다발 | 92,700\n네 몫까지 산 커피 | 6,500\n* 영수증은 버리지 말 것\n끝까지 들어 준 이야기 | 1,000,000'
 };
-const KEY='npc-love-receipt.v1';
-let S=load();
-function load(){try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&typeof v==='object')return {...DEF,...v}}catch(e){}return {...DEF}}
-let saveT=0;function persist(){clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){try{localStorage.setItem(KEY,JSON.stringify({...S,photo:''}))}catch(_){}}},400)}
-/* 스티커는 이 화면에서만 쓰고 저장하지 않아요 */
-const STK=[{src:'',out:'',nw:0,nh:0,x:18,y:16,size:30,rot:-10,border:6},{src:'',out:'',nw:0,nh:0,x:82,y:84,size:30,rot:8,border:6}];
+/* 사용자가 넣은 내용은 어디에도 저장하지 않아요: 새로고침하면 처음 상태로 돌아가요 */
+try{localStorage.removeItem('npc-love-receipt.v1');localStorage.removeItem('redzone-reo-receipt.v1')}catch(e){}
+let S={...DEF};
+const STK_DEF=[{src:'',out:'',nw:0,nh:0,x:18,y:16,size:30,rot:-10,border:6},{src:'',out:'',nw:0,nh:0,x:82,y:84,size:30,rot:8,border:6}];
+const STK=STK_DEF.map(s=>({...s}));
 
 /* ---------- 도우미 ---------- */
 function splitPipe(t){return String(t||'').split('|')}
@@ -360,7 +360,7 @@ function stickersHTML(){return STK.map((s,i)=>s.src?`<img class="stk" data-stk="
 function render(){const card=$('card');card.innerHTML=`<div class="cvs">${bgHTML()}${receiptHTML(S)}</div><div class="stks">${stickersHTML()}</div>`;fit()}
 function fit(){const card=$('card');card.style.fontSize=(card.offsetWidth/BASE_W*BASE_FS)+'px'}
 addEventListener('resize',fit);
-let rq=0;function schedule(){cancelAnimationFrame(rq);rq=requestAnimationFrame(()=>{render();persist()})}
+let rq=0;function schedule(){cancelAnimationFrame(rq);rq=requestAnimationFrame(render)}
 
 /* ---------- 설정 칸 ---------- */
 const txt=(l,k)=>`<div class="row"><label for="f-${k}">${l}</label><input type="text" id="f-${k}" data-k="${k}"></div>`;
@@ -478,7 +478,12 @@ function applySrc(){const t=$('src').value;if(!t.trim()){toast('붙여 넣은 �
   toast('영수증에 넣었어요','되돌리기',()=>{Object.assign(S,old);syncUI();schedule()})}
 $('apply').onclick=applySrc;
 $('src').addEventListener('paste',()=>setTimeout(applySrc,0));
-$('clearSrc').onclick=()=>{$('src').value='';$('src').focus()};
+/* 칸 비우기: 붙여 넣은 글·영수증 내용·꾸밈·사진·스티커까지 전부 처음 상태로 */
+$('clearSrc').onclick=()=>{
+  const old={S:{...S},stk:STK.map(s=>({...s})),src:$('src').value,blurURL,blurKey};
+  S={...DEF};STK.forEach((s,i)=>Object.assign(s,STK_DEF[i]));blurURL='';blurKey='';$('src').value='';
+  syncUI();schedule();$('src').focus();
+  toast('모든 내용을 비웠어요','되돌리기',()=>{S=old.S;old.stk.forEach((s,i)=>Object.assign(STK[i],s));$('src').value=old.src;blurURL=old.blurURL;blurKey=old.blurKey;syncUI();schedule()})};
 
 /* ---------- 이미지 저장 ---------- */
 const FONT_FILES={'Pretendard':[['fonts/PretendardVariable.woff2','45 920','normal']],'Nanum Gothic':[['fonts/NanumGothic.woff2','400','normal'],['fonts/NanumGothicBold.woff2','700','normal']],'Nanum Myeongjo':[['fonts/NanumMyeongjo.woff2','400','normal'],['fonts/NanumMyeongjoBold.woff2','700','normal']],'Paperlogy':[['fonts/Paperlogy-4Regular.woff2','400','normal'],['fonts/Paperlogy-7Bold.woff2','700','normal']]};
@@ -528,7 +533,6 @@ addEventListener('keydown',e=>{if(e.key==='Escape')$('modal').hidden=true});
 let tT=0;function toast(m,act,fn){$('toastT').textContent=m;const b=$('toastB');b.hidden=!act;if(act){b.textContent=act;b.onclick=()=>{fn();$('toast').classList.remove('on')}}$('toast').classList.add('on');clearTimeout(tT);tT=setTimeout(()=>$('toast').classList.remove('on'),act?6000:2600)}
 
 syncUI();render();
-(async()=>{if(S.photo){await makeBlur().catch(()=>{});schedule()}})();
 document.fonts&&document.fonts.ready.then(fit);
 </script>
 </body>
