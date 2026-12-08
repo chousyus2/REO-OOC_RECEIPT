@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>REDZONE❣REO RECEIPT</title>
+<meta name="description" content="OOC를 복사해 AI에게 보내고, 받은 답을 붙여 넣으면 연말 결산 영수증이 완성돼요.">
+<meta name="theme-color" content="#151314">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23151314'/%3E%3Ctext x='32' y='45' font-size='36' text-anchor='middle' fill='%23c8243c'%3E%E2%9D%A3%3C/text%3E%3C/svg%3E">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
+<style>
+@font-face{font-family:'Pretendard';src:url('fonts/PretendardVariable.woff2') format('woff2-variations'),url('fonts/PretendardVariable.woff2') format('woff2');font-weight:45 920;font-display:swap}
+@font-face{font-family:'Nanum Myeongjo';src:url('fonts/NanumMyeongjo.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Nanum Myeongjo';src:url('fonts/NanumMyeongjoBold.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Nanum Gothic';src:url('fonts/NanumGothic.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Nanum Gothic';src:url('fonts/NanumGothicBold.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Playfair Display';src:url('fonts/en/playfair-display-latin-400-normal.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Playfair Display';src:url('fonts/en/playfair-display-latin-400-italic.woff2') format('woff2');font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:'Playfair Display';src:url('fonts/en/playfair-display-latin-500-normal.woff2') format('woff2');font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:'Playfair Display';src:url('fonts/en/playfair-display-latin-500-italic.woff2') format('woff2');font-weight:500;font-style:italic;font-display:swap}
+@font-face{font-family:'Playfair Display';src:url('fonts/en/playfair-display-latin-600-normal.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:'Playfair Display';src:url('fonts/en/playfair-display-latin-600-italic.woff2') format('woff2');font-weight:600;font-style:italic;font-display:swap}
+@font-face{font-family:'Playfair Display';src:url('fonts/en/playfair-display-latin-700-normal.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'Playfair Display';src:url('fonts/en/playfair-display-latin-700-italic.woff2') format('woff2');font-weight:700;font-style:italic;font-display:swap}
+@font-face{font-family:'Cormorant Garamond';src:url('fonts/en/cormorant-garamond-latin-400-normal.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Cormorant Garamond';src:url('fonts/en/cormorant-garamond-latin-400-italic.woff2') format('woff2');font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:'Cormorant Garamond';src:url('fonts/en/cormorant-garamond-latin-500-normal.woff2') format('woff2');font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:'Cormorant Garamond';src:url('fonts/en/cormorant-garamond-latin-500-italic.woff2') format('woff2');font-weight:500;font-style:italic;font-display:swap}
+@font-face{font-family:'Cormorant Garamond';src:url('fonts/en/cormorant-garamond-latin-600-normal.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:'Cormorant Garamond';src:url('fonts/en/cormorant-garamond-latin-600-italic.woff2') format('woff2');font-weight:600;font-style:italic;font-display:swap}
+@font-face{font-family:'Cormorant Garamond';src:url('fonts/en/cormorant-garamond-latin-700-normal.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'Cormorant Garamond';src:url('fonts/en/cormorant-garamond-latin-700-italic.woff2') format('woff2');font-weight:700;font-style:italic;font-display:swap}
+@font-face{font-family:'Barlow Condensed';src:url('fonts/en/barlow-condensed-latin-400-normal.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Barlow Condensed';src:url('fonts/en/barlow-condensed-latin-400-italic.woff2') format('woff2');font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:'Barlow Condensed';src:url('fonts/en/barlow-condensed-latin-500-normal.woff2') format('woff2');font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:'Barlow Condensed';src:url('fonts/en/barlow-condensed-latin-500-italic.woff2') format('woff2');font-weight:500;font-style:italic;font-display:swap}
+@font-face{font-family:'Barlow Condensed';src:url('fonts/en/barlow-condensed-latin-600-normal.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:'Barlow Condensed';src:url('fonts/en/barlow-condensed-latin-600-italic.woff2') format('woff2');font-weight:600;font-style:italic;font-display:swap}
+@font-face{font-family:'Barlow Condensed';src:url('fonts/en/barlow-condensed-latin-700-normal.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'Barlow Condensed';src:url('fonts/en/barlow-condensed-latin-700-italic.woff2') format('woff2');font-weight:700;font-style:italic;font-display:swap}
+@font-face{font-family:'Dancing Script';src:url('fonts/en/dancing-script-latin-400-normal.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Dancing Script';src:url('fonts/en/dancing-script-latin-700-normal.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'Lora';src:url('fonts/en/lora-latin-400-normal.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Lora';src:url('fonts/en/lora-latin-400-italic.woff2') format('woff2');font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:'Lora';src:url('fonts/en/lora-latin-700-normal.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'Lora';src:url('fonts/en/lora-latin-700-italic.woff2') format('woff2');font-weight:700;font-style:italic;font-display:swap}
+@font-face{font-family:'Bebas Neue';src:url('fonts/en/bebas-neue-latin-400-normal.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Caveat';src:url('fonts/en/caveat-latin-400-normal.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Caveat';src:url('fonts/en/caveat-latin-700-normal.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'Great Vibes';src:url('fonts/en/great-vibes-latin-400-normal.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Sacramento';src:url('fonts/en/sacramento-latin-400-normal.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Courier Prime';src:url('fonts/en/courier-prime-latin-400-normal.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Courier Prime';src:url('fonts/en/courier-prime-latin-400-italic.woff2') format('woff2');font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:'Courier Prime';src:url('fonts/en/courier-prime-latin-700-normal.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'Libre Baskerville';src:url('fonts/en/libre-baskerville-latin-400-normal.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Libre Baskerville';src:url('fonts/en/libre-baskerville-latin-400-italic.woff2') format('woff2');font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:'Libre Baskerville';src:url('fonts/en/libre-baskerville-latin-700-normal.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'Libre Baskerville';src:url('fonts/en/libre-baskerville-latin-700-italic.woff2') format('woff2');font-weight:700;font-style:italic;font-display:swap}
+@font-face{font-family:'Cinzel';src:url('fonts/en/cinzel-latin-400-normal.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Cinzel';src:url('fonts/en/cinzel-latin-700-normal.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'Paperlogy';src:url('fonts/Paperlogy-4Regular.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Paperlogy';src:url('fonts/Paperlogy-7Bold.woff2') format('woff2');font-weight:700;font-display:swap}
+
+:root{--blk:#151314;--blk2:#1f1c1d;--blk3:#2a2627;--line:#3a3436;--cream:#f4ede1;--cream2:#cfc6b8;--mute:#958b80;--red:#c8243c;--red2:#9e1b32}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--blk);color:var(--cream);font-family:'Pretendard',system-ui,sans-serif;font-size:14px;line-height:1.6;-webkit-font-smoothing:antialiased;
+  background-image:linear-gradient(45deg,rgba(255,255,255,.018) 25%,transparent 25%,transparent 75%,rgba(255,255,255,.018) 75%),linear-gradient(45deg,rgba(255,255,255,.018) 25%,transparent 25%,transparent 75%,rgba(255,255,255,.018) 75%);
+  background-size:44px 44px;background-position:0 0,22px 22px;min-height:100vh}
+button,input,select,textarea{font:inherit;color:inherit}
+/* header */
+.top{border-bottom:1px solid var(--line);background:linear-gradient(180deg,#1b1819,var(--blk))}
+.top-in{max-width:1180px;margin:0 auto;padding:22px 20px 18px;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.kick{font-family:'Courier Prime',monospace;font-size:11px;letter-spacing:.32em;color:var(--mute);margin:0 0 4px}
+h1{margin:0;font-family:'Bebas Neue','Pretendard',sans-serif;font-weight:400;font-size:44px;letter-spacing:.04em;line-height:1;color:var(--cream)}
+h1 .hz{color:var(--red);margin:0 .06em;font-family:'Pretendard',sans-serif;font-size:.78em;vertical-align:.08em}
+h1 .rc{color:var(--cream2);margin-left:.25em}
+.stripe{height:6px;background:repeating-linear-gradient(90deg,var(--red) 0 18px,var(--blk) 18px 36px)}
+.tag{font-family:'Courier Prime',monospace;font-size:12px;color:var(--cream2);border:1px dashed var(--line);border-radius:6px;padding:5px 10px}
+/* layout */
+.wrap{max-width:1180px;margin:0 auto;padding:22px 20px 60px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:24px;align-items:start}
+.col{display:flex;flex-direction:column;gap:16px;min-width:0}
+.view{position:sticky;top:16px}
+@media (max-width:860px){.wrap{display:flex;flex-direction:column;gap:16px}.col{display:contents}.view{position:static}#s1{order:1}#s2{order:2}#sv{order:3}#s3{order:4}#s4{order:5}}
+/* cards */
+.card{background:var(--blk2);border:1px solid var(--line);border-radius:14px;padding:16px 16px 14px;position:relative}
+.card h2{margin:0 0 4px;font-size:15px;font-weight:800;display:flex;align-items:center;gap:8px;letter-spacing:-.01em}
+.card h2 .no{font-family:'Courier Prime',monospace;font-size:11px;font-weight:700;color:var(--blk);background:var(--red);border-radius:4px;padding:1px 6px;letter-spacing:.08em}
+.card h2 .no.ghost{background:var(--cream2)}
+.hint{color:var(--mute);font-size:12.5px;margin:0 0 10px;line-height:1.65}
+.hint code{font-family:'Courier Prime',monospace;background:var(--blk3);border:1px solid var(--line);border-radius:4px;padding:0 5px;color:var(--cream);font-size:12px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{border:1px solid var(--line);background:var(--blk3);border-radius:999px;padding:7px 15px;font-weight:700;font-size:13px;cursor:pointer;transition:background .15s,border-color .15s,transform .1s}
+.btn:hover{border-color:var(--cream2)}
+.btn:active{transform:translateY(1px)}
+.btn.pri{background:var(--red);border-color:var(--red);color:#fff}
+.btn.pri:hover{background:#d93049}
+.btn.cream{background:var(--cream);border-color:var(--cream);color:var(--blk)}
+.btn.wide{flex:1;justify-content:center;padding:11px 15px;font-size:14px}
+.btn:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+pre#ooc{white-space:pre-wrap;word-break:break-word;margin:10px 0 0;max-height:340px;overflow:auto;background:var(--blk);border:1px dashed var(--line);border-radius:10px;padding:12px 13px;font-family:'Pretendard',sans-serif;font-size:12.5px;line-height:1.7;color:var(--cream2)}
+textarea{width:100%;border:1px solid var(--line);border-radius:10px;background:var(--blk);padding:11px 12px;font-size:13px;line-height:1.65;resize:vertical;color:var(--cream)}
+textarea::placeholder{color:#6f665e}
+#src{min-height:170px;margin-bottom:10px}
+#items{min-height:150px;font-family:'Pretendard',sans-serif}
+/* settings rows */
+.row{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px;align-items:center;padding:8px 0;border-top:1px dashed var(--line)}
+.row:first-of-type{border-top:0}
+.row[hidden]{display:none}
+.row>label{font-size:12.5px;font-weight:700;color:var(--cream2)}
+.row input[type=text],.row select{width:100%;background:var(--blk);border:1px solid var(--line);border-radius:8px;padding:7px 10px;font-size:13px}
+.row select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--cream2) 50%),linear-gradient(135deg,var(--cream2) 50%,transparent 50%);background-position:calc(100% - 15px) 50%,calc(100% - 10px) 50%;background-size:5px 5px;background-repeat:no-repeat;padding-right:28px}
+.ctl{display:flex;gap:8px;align-items:center;min-width:0}
+.ctl input[type=range]{flex:1;accent-color:var(--red)}
+.ctl output{font-family:'Courier Prime',monospace;font-size:12px;color:var(--cream2);min-width:3.4em;text-align:right}
+.ctl input[type=color]{width:38px;height:30px;border:1px solid var(--line);border-radius:8px;background:var(--blk);padding:2px;cursor:pointer;flex:none}
+.ctl input.hex{font-family:'Courier Prime',monospace}
+.thumb{width:54px;height:30px;border-radius:6px;border:1px solid var(--line);background:var(--blk) center/cover no-repeat;flex:none}
+details.card>summary{cursor:pointer;list-style:none;font-size:15px;font-weight:800;display:flex;align-items:center;gap:8px}
+details.card>summary::-webkit-details-marker{display:none}
+details.card>summary::after{content:'＋';margin-left:auto;color:var(--mute);font-weight:400}
+details.card[open]>summary::after{content:'－'}
+details.card[open]>summary{margin-bottom:8px}
+/* preview */
+.view .card{padding:14px}
+.stage{border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+#card{width:100%;position:relative}
+.view .btns{margin-top:12px}
+.small{font-size:12px;color:var(--mute);margin:10px 2px 0}
+/* ---------- receipt (TAE❣TAE 발췌기 영수증 디자인) ---------- */
+.cvs{padding:9% 7%;display:block}
+.cx-rcw{display:flex;justify-content:center;filter:drop-shadow(0 .35em .7em rgba(0,0,0,.28))}
+.cx-rc{position:relative;background:var(--pp);color:#3a3d4a;font-family:'Nanum Gothic',sans-serif;padding:1.6em 1.4em 1.8em;font-size:.78em;line-height:1.65;
+  background-image:radial-gradient(120% 60% at 20% 0%,rgba(255,255,255,.9),transparent 60%),repeating-linear-gradient(0deg,rgba(0,0,0,.012) 0 2px,transparent 2px 5px);
+  -webkit-mask:radial-gradient(circle at 8px 0,transparent 6px,#000 6.5px) -8px 0/16px 51% repeat-x top,radial-gradient(circle at 8px 100%,transparent 6px,#000 6.5px) -8px 100%/16px 51% repeat-x bottom;
+  mask:radial-gradient(circle at 8px 0,transparent 6px,#000 6.5px) -8px 0/16px 51% repeat-x top,radial-gradient(circle at 8px 100%,transparent 6px,#000 6.5px) -8px 100%/16px 51% repeat-x bottom}
+.rc-wel{text-align:center;font-family:'Cormorant Garamond',serif;letter-spacing:.42em;font-size:.72em;color:var(--ac);opacity:.85}
+.rc-title{text-align:center;font-size:2.4em;line-height:1.15;color:var(--ac);margin:.05em 0 .1em;word-break:keep-all}
+.rc-names{text-align:center;font-family:'Cormorant Garamond',serif;font-weight:600;letter-spacing:.22em;font-size:.68em;color:var(--nm,var(--ac))}
+.rc-photo{aspect-ratio:2.1/1;background:#ddd center/cover no-repeat;margin:.9em 0 .4em;border-radius:.2em}
+.rc-meta{display:flex;justify-content:space-between;gap:1em;font-size:.72em;letter-spacing:.06em;margin-top:.7em;font-weight:700}
+.rc-date{border-bottom:2px dotted var(--ac);color:var(--ac)}
+.rc-cash{color:var(--ac)}
+.rc-dash{border-top:2px dashed rgba(70,80,110,.35);margin:.5em 0}
+.rc-row{display:flex;gap:.7em;align-items:baseline}
+.rc-no{width:2.6em;flex:none;white-space:nowrap;color:#8b8fa3;font-size:.9em}
+.rc-n{flex:1;word-break:keep-all;overflow-wrap:anywhere}.rc-n small{color:#8b8fa3}
+.rc-p{text-align:right;white-space:nowrap}
+.rc-head{font-size:.68em;letter-spacing:.14em;color:#8b8fa3;font-weight:700}
+.rc-head .rc-no{font-size:1em}
+.rc-sm{font-size:.72em;letter-spacing:.1em;color:#8b8fa3}
+.rc-total{font-weight:800;font-size:1.05em;letter-spacing:.08em;color:var(--acd)}
+.rc-total .rc-p{white-space:normal;text-align:right;word-break:keep-all}
+.rc-note{font-size:.8em;color:#777;padding-left:2.7em}
+.rc-bc{display:flex;justify-content:center;gap:2px;height:2.6em;margin:1em 0 .3em}.rc-bc i{display:block;background:var(--acd)}
+.rc-foot{text-align:center;font-size:.62em;letter-spacing:.24em;color:#8b8fa3}
+/* modal + toast */
+.modal{position:fixed;inset:0;background:rgba(10,9,9,.82);display:flex;align-items:center;justify-content:center;padding:20px;z-index:50}
+.modal[hidden]{display:none}
+.modal-in{background:var(--blk2);border:1px solid var(--line);border-radius:14px;padding:14px;max-width:520px;width:100%;max-height:92vh;display:flex;flex-direction:column;gap:10px}
+.modal-in img{width:100%;height:auto;border-radius:8px;min-height:0;object-fit:contain;flex:1;max-height:70vh}
+#toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:var(--cream);color:var(--blk);border-radius:999px;padding:10px 16px;font-weight:700;font-size:13px;display:flex;gap:12px;align-items:center;opacity:0;pointer-events:none;transition:.2s;z-index:60;box-shadow:0 8px 24px rgba(0,0,0,.4);max-width:calc(100% - 32px)}
+#toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+#toast button{border:0;background:var(--blk);color:var(--cream);border-radius:999px;padding:4px 11px;font-weight:700;font-size:12px;cursor:pointer;flex:none}
+.foot{text-align:center;color:#5f5750;font-family:'Courier Prime',monospace;font-size:11px;letter-spacing:.2em;padding:0 20px 30px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="stripe" aria-hidden="true"></div>
+<header class="top"><div class="top-in">
+  <div><p class="kick">OOC MAKER · YEAR-END</p><h1>REDZONE<span class="hz">❣</span>REO<span class="rc">RECEIPT</span></h1></div>
+  <span class="tag">NO. 2026 · LOS ANGELES</span>
+</div></header>
+
+<main class="wrap">
+  <div class="col">
+    <section class="card" id="s1">
+      <h2><span class="no">01</span>OOC 복사</h2>
+      <p class="hint">OOC를 복사해서 AI 채팅에 보내 주세요. AI가 올 한 해 결산 영수증 양식으로 답을 써 줘요.</p>
+      <div class="btns"><button class="btn pri" id="copyOoc" type="button">OOC 복사</button><button class="btn" id="peekOoc" type="button" aria-expanded="false" aria-controls="ooc">내용 보기</button></div>
+<pre id="ooc" hidden>*[OOC: 진행 중인 RP 중단. 지금까지의 서사를 종합하여 올 한 해 NPC가 PC에게 해 준 것들을 연말 결산 영수증(가계부) 형식으로 작성한다. NPC가 PC를 위해 했던 행동, 선물한 항목, PC를 위한 지출 목록 등에 대해 정리하고, 마지막에는 올해에 대한 NPC의 코멘트를 한 줄로 소제목처럼 작성한다.
+
+## 작성 조건
+1. 조건: NPC/PC 기존설정, 관계성, 캐릭터정보, 서사, 유저노트, 요약 메모리, 로어북 등 종합참고.
+2. 품목은 5개 이상으로 작성. 행동·선물·지출이 골고루 섞이게 한다.
+3. 품목 이름은 25자 이내로 짧게, 영수증에 찍힌 글처럼 쓴다.
+4. 금액은 숫자와 쉼표만 쓴다 (예: 12,000). 통화 기호(₩, 원)는 붙이지 않는다. 돈으로 셀 수 없는 행동도 그 의미에 어울리는 숫자를 붙인다.
+5. 품목 앞에 번호를 붙이지 않는다.
+6. 합계 코멘트는 NPC의 말투로 20자 이내 한 줄.
+7. 이름은 영어 대문자로 쓴다.
+8. 날짜는 영어 대문자로, 요일 월 일 순서로 쓴다 (예: THURSDAY DEC 31).
+9. CASHIER에는 NPC와 PC의 기념일을 MMDD 숫자 4자리로 쓴다 (예: 0417).
+10. 포인트 색은 이 결산의 분위기에 맞는 색 하나를 #RRGGBB로 쓴다.
+
+아래 양식 그대로, 다른 말 없이 출력한다. 굵은 글씨, 코드블록, 따옴표는 쓰지 않으며, 출력 후 RP로 돌아가지 않는다.
+
+■ RECEIPT
+제목: 
+이름: NPC × PC
+날짜: 
+CASHIER: No. 
+품목: 품목 이름 | 금액
+품목: 품목 이름 | 금액
+(품목 줄 반복)
+합계: 
+포인트 색: #
+]*</pre>
+    </section>
+
+    <section class="card" id="s2">
+      <h2><span class="no">02</span>OOC 결과 붙여넣기</h2>
+      <p class="hint">AI가 쓴 답을 그대로 붙여 넣으면 영수증이 바로 채워져요. 앞뒤 인사말, 굵은 글씨, 번호가 섞여 있어도 괜찮아요.</p>
+      <textarea id="src" spellcheck="false" aria-label="AI 답 붙여넣기" placeholder="■ RECEIPT&#10;제목: …&#10;이름: … × …&#10;날짜: …&#10;CASHIER: No. …&#10;품목: 품목 이름 | 금액&#10;합계: …&#10;포인트 색: #…"></textarea>
+      <div class="btns"><button class="btn cream" id="apply" type="button">영수증에 넣기</button><button class="btn" id="clearSrc" type="button">칸 비우기</button></div>
+    </section>
+
+    <section class="card" id="s3">
+      <h2><span class="no ghost">03</span>꾸미기</h2>
+      <p class="hint">OOC로 채운 내용은 그대로 두고 꾸밈만 바뀌어요.</p>
+      <div id="deco"></div>
+    </section>
+
+    <details class="card" id="s4">
+      <summary><span class="no ghost" style="font-family:'Courier Prime',monospace;font-size:11px;color:var(--blk);background:var(--cream2);border-radius:4px;padding:1px 6px">04</span>내용 직접 고치기</summary>
+      <p class="hint">붙여 넣은 내용을 손으로 다듬을 때 써요. 품목은 <code>품목 | 금액</code> 또는 <code>품목 | 수량 | 금액</code>으로 한 줄씩 적어요. 번호 없는 메모 줄은 맨 앞에 <code>*</code>, 구분선은 <code>---</code>예요. 합계 문구를 비우면 금액 합계가 나와요.</p>
+      <div id="edit"></div>
+      <div class="row" style="grid-template-columns:1fr;border-top:1px dashed var(--line)"><label for="items">품목</label><textarea id="items" spellcheck="false"></textarea></div>
+      <div class="btns" style="margin-top:6px"><button class="btn" id="resetAll" type="button">처음 상태로</button></div>
+    </details>
+  </div>
+
+  <div class="col view">
+    <section class="card" id="sv">
+      <div class="stage"><div id="card"></div></div>
+      <div class="btns"><button class="btn pri wide" id="save" type="button">이미지 저장</button><button class="btn wide" id="copyImg" type="button">이미지 복사</button></div>
+      <p class="small">가로 1200px PNG로 저장돼요. 휴대폰에서는 저장 화면의 이미지를 길게 눌러 저장할 수 있어요.</p>
+    </section>
+  </div>
+</main>
+<p class="foot">REDZONE ❣ REO · YEAR-END RECEIPT</p>
+
+<div class="modal" id="modal" hidden role="dialog" aria-label="저장된 이미지"><div class="modal-in">
+  <img id="outImg" alt="완성된 영수증 이미지">
+  <div class="btns"><a class="btn pri wide" id="dl" download="REO_RECEIPT.png" style="text-decoration:none;text-align:center">파일로 저장</a><button class="btn wide" id="closeModal" type="button">닫기</button></div>
+</div></div>
+<div id="toast" role="status" aria-live="polite"><span id="toastT"></span><button id="toastB" type="button" hidden></button></div>
+
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const inline=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+const OOC=$('ooc').textContent.replace(/^\n+|\n+$/g,'');
+
+/* ---------- 상태 ---------- */
+const DEF={
+  cvbg:'#1d1a1b',welcome:'WELCOME',title:'Year-End Receipt',titleFont:'Great Vibes',names:'REO VALENTI × FLORENCE ROSSETTI',
+  photo:'',photoY:50,date:'THURSDAY DEC 31',cashier:'No. 1231',currency:'₩',totalText:'',footer:'• REDZONE ❣ REO •',
+  accent:'#9e1b32',paper:'#fffdf8',width:80,
+  text:'비 오는 밤 데리러 감 | 47,000\n몰래 채워 둔 냉장고 | 128,000\n생일 꽃다발 | 92,700\n네 몫까지 산 커피 | 6,500\n* 영수증은 버리지 말 것\n끝까지 들어 준 이야기 | 1,000,000'
+};
+const KEY='redzone-reo-receipt.v1';
+let S=load();
+function load(){try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&typeof v==='object')return {...DEF,...v}}catch(e){}return {...DEF}}
+let saveT=0;function persist(){clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){try{localStorage.setItem(KEY,JSON.stringify({...S,photo:''}))}catch(_){}}},400)}
+
+/* ---------- 도우미 ---------- */
+function splitPipe(t){t=String(t||'');const out=[];let cur='';for(let i=0;i<t.length;i++){const ch=t[i];if(ch==='|'){out.push(cur);cur='';continue}cur+=ch}out.push(cur);return out}
+const hasPipe=t=>splitPipe(t).length>1;
+function hex(v){const m=String(v).match(/#?([0-9a-f]{6}|[0-9a-f]{3})\b/i);if(!m)return'';let h=m[1];if(h.length===3)h=h.split('').map(x=>x+x).join('');return '#'+h.toLowerCase()}
+function shade(h,f){h=hex(h);if(!h)return '#333';const n=parseInt(h.slice(1),16),k=1-f;return `rgb(${Math.round((n>>16&255)*k)},${Math.round((n>>8&255)*k)},${Math.round((n&255)*k)})`}
+/* 이름은 빨간 글자로 쓰지 않아요: 포인트 색이 붉은 계열이면 이름 줄만 무채색으로 */
+function isReddish(c){const h=hex(c);if(!h)return false;const n=parseInt(h.slice(1),16),r=(n>>16)/255,g=(n>>8&255)/255,b=(n&255)/255,mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn;if(d<.18||mx<.25)return false;let hu=mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4;hu*=60;if(hu<0)hu+=360;return hu>=335||hu<=18}
+const FONTS=[['Great Vibes','Great Vibes'],['Sacramento','Sacramento'],['Dancing Script','Dancing Script'],['Caveat','Caveat'],['Playfair Display','Playfair Display'],['Cormorant Garamond','Cormorant Garamond'],['Libre Baskerville','Libre Baskerville'],['Lora','Lora'],['Cinzel','Cinzel'],['Bebas Neue','Bebas Neue'],['Barlow Condensed','Barlow Condensed'],['Courier Prime','Courier Prime'],['Pretendard','프리텐다드'],['Nanum Myeongjo','나눔 명조'],['Nanum Gothic','나눔 고딕'],['Paperlogy','페이퍼로지']];
+const fontCSS=f=>!f||f==='Pretendard'?`'Pretendard',sans-serif`:`'${f}','Pretendard',serif`;
+
+/* ---------- 영수증 그리기 ---------- */
+function receiptHTML(c){
+  let total=0,rows='',has=false,cnt=0;const num=v=>{const t=String(v).replace(/[^\d-]/g,'');if(!t||t==='-')return null;const n=parseInt(t,10);return isNaN(n)?null:n};
+  for(const raw of String(c.text||'').split('\n')){const l=raw.trim();if(!l)continue;
+    if(/^-{3,}$/.test(l)){rows+='<div class="rc-dash"></div>';continue}
+    if(hasPipe(l)){const ps=splitPipe(l).map(x=>x.trim()),price=ps[ps.length-1],n=num(price);cnt++;if(n!=null){total+=n;has=true}
+      rows+=`<div class="rc-row"><span class="rc-no">${String(cnt).padStart(2,'0')}</span><span class="rc-n">${inline(ps[0])}${ps.length>2&&ps[1]?` <small>×${esc(ps[1])}</small>`:''}</span><span class="rc-p">${n!=null?inline(c.currency)+n.toLocaleString('ko-KR'):esc(price)}</span></div>`;continue}
+    if(/^[*※]/.test(l)){rows+=`<div class="rc-note">${inline(l.replace(/^[*※]\s?/,''))}</div>`;continue}
+    cnt++;rows+=`<div class="rc-row"><span class="rc-no">${String(cnt).padStart(2,'0')}</span><span class="rc-n">${inline(l)}</span><span class="rc-p"></span></div>`}
+  const bars=Array.from({length:46},(_,i)=>`<i style="width:${[2,1,3,1,2,1,1,3,2][i%9]*2.2}px"></i>`).join('');
+  const tot=c.totalText?inline(c.totalText):(has?inline(c.currency)+total.toLocaleString('ko-KR'):'');
+  const ac=hex(c.accent)||'#9e1b32';
+  return `<div class="cvs" style="background:${esc(c.cvbg)}"><div class="cx-rcw"><div class="cx-rc" style="width:${+c.width||80}%;--ac:${ac};--acd:${shade(ac,.42)};--pp:${esc(c.paper)}${isReddish(ac)?';--nm:#55525a':''}">`+
+    (c.welcome?`<div class="rc-wel">${inline(c.welcome)}</div>`:'')+
+    `<div class="rc-title" style="font-family:${fontCSS(c.titleFont)}">${inline(c.title)}</div>`+
+    (c.names?`<div class="rc-names">${inline(c.names)}</div>`:'')+
+    (c.photo?`<div class="rc-photo" style="background-image:url(${c.photo});background-position:50% ${+c.photoY}%"></div>`:'')+
+    `<div class="rc-meta"><span class="rc-date">${inline(c.date)}</span><span class="rc-cash">CASHIER: ${inline(c.cashier)}</span></div><div class="rc-dash"></div>`+
+    `<div class="rc-row rc-head"><span class="rc-no">NO.</span><span class="rc-n">MENU</span><span class="rc-p">PRICE</span></div><div class="rc-dash"></div>${rows}<div class="rc-dash"></div>`+
+    `<div class="rc-row rc-sm"><span class="rc-n">ITEM COUNT</span><span class="rc-p">${cnt}</span></div><div class="rc-row rc-total"><span class="rc-n">TOTAL</span><span class="rc-p">${tot}</span></div>`+
+    `<div class="rc-bc">${bars}</div>`+(c.footer?`<div class="rc-foot">${inline(c.footer)}</div>`:'')+`</div></div></div>`;
+}
+const BASE_W=560,BASE_FS=22;
+function render(){const card=$('card');card.innerHTML=receiptHTML(S);fit()}
+function fit(){const card=$('card');card.style.fontSize=(card.offsetWidth/BASE_W*BASE_FS)+'px'}
+addEventListener('resize',fit);
+let rq=0;function schedule(){cancelAnimationFrame(rq);rq=requestAnimationFrame(()=>{render();persist()})}
+
+/* ---------- 설정 칸 ---------- */
+const txt=(l,k)=>`<div class="row"><label for="f-${k}">${l}</label><input type="text" id="f-${k}" data-k="${k}"></div>`;
+const col=(l,k)=>`<div class="row"><label for="f-${k}">${l}</label><div class="ctl"><input type="color" data-k="${k}" aria-label="${l}"><input type="text" class="hex" id="f-${k}" data-k="${k}" data-hex="1" maxlength="7"></div></div>`;
+const rng=(l,k,a,b,u)=>`<div class="row"><label for="f-${k}">${l}</label><div class="ctl"><input type="range" id="f-${k}" data-k="${k}" min="${a}" max="${b}" step="1"><output data-o="${k}"></output></div></div>`;
+$('deco').innerHTML=
+  col('캔버스 바탕색','cvbg')+txt('윗줄 문구','welcome')+
+  `<div class="row"><label for="f-titleFont">제목 서체</label><select id="f-titleFont" data-k="titleFont">${FONTS.map(([v,n])=>`<option value="${v}">${n}</option>`).join('')}</select></div>`+
+  `<div class="row"><label>사진</label><div class="ctl"><span class="thumb" id="thumb"></span><button class="btn" type="button" id="pickPhoto">사진 올리기</button><button class="btn" type="button" id="dropPhoto">빼기</button><input type="file" id="filePhoto" accept="image/*" hidden></div></div>`+
+  `<div class="row" id="rowPY"><label for="f-photoY">사진 위치</label><div class="ctl"><input type="range" id="f-photoY" data-k="photoY" min="0" max="100" step="1"><output data-o="photoY"></output></div></div>`+
+  txt('통화 기호','currency')+txt('맨 아래 문구','footer')+col('종이 색','paper')+rng('영수증 폭','width',35,100);
+$('edit').innerHTML=txt('제목','title')+txt('이름 줄','names')+txt('날짜','date')+txt('CASHIER','cashier')+txt('합계 문구','totalText')+col('포인트 색','accent');
+const UNIT={width:'%',photoY:'%'};
+function syncUI(){
+  document.querySelectorAll('[data-k]').forEach(el=>{const v=S[el.dataset.k];if(el.type==='color')el.value=hex(v)||'#000000';else if(document.activeElement!==el)el.value=v??''});
+  document.querySelectorAll('[data-o]').forEach(o=>o.textContent=S[o.dataset.o]+(UNIT[o.dataset.o]||''));
+  if(document.activeElement!==$('items'))$('items').value=S.text;
+  $('thumb').style.backgroundImage=S.photo?`url(${S.photo})`:'';$('dropPhoto').hidden=!S.photo;$('pickPhoto').textContent=S.photo?'바꾸기':'사진 올리기';$('rowPY').hidden=!S.photo;
+}
+document.addEventListener('input',e=>{const el=e.target;
+  if(el.id==='items'){S.text=el.value;schedule();return}
+  const k=el.dataset&&el.dataset.k;if(!k)return;
+  if(el.type==='range')S[k]=+el.value;
+  else if(el.type==='color'){S[k]=el.value;document.querySelectorAll(`[data-k="${k}"][data-hex]`).forEach(x=>x.value=el.value)}
+  else if(el.dataset.hex){const h=hex(el.value);if(!h||el.value.replace('#','').length<6)return;S[k]=h;document.querySelectorAll(`[data-k="${k}"][type=color]`).forEach(x=>x.value=h)}
+  else S[k]=el.value;
+  document.querySelectorAll(`[data-o="${k}"]`).forEach(o=>o.textContent=S[k]+(UNIT[k]||''));
+  schedule()});
+document.addEventListener('change',e=>{if(e.target.tagName==='SELECT'&&e.target.dataset.k){S[e.target.dataset.k]=e.target.value;schedule()}});
+
+/* 사진 */
+$('pickPhoto').onclick=()=>$('filePhoto').click();
+$('dropPhoto').onclick=()=>{S.photo='';syncUI();schedule()};
+$('filePhoto').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{S.photo=await shrink(f,1400);S.photoY=50;syncUI();schedule()}catch(err){toast('사진을 읽지 못했어요')}};
+function shrink(file,max){return new Promise((res,rej)=>{const r=new FileReader();r.onerror=rej;r.onload=()=>{const im=new Image();im.onerror=rej;im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.88))};im.src=r.result};r.readAsDataURL(file)})}
+
+/* ---------- OOC ---------- */
+$('copyOoc').onclick=async()=>{const b=$('copyOoc');
+  const done=()=>{b.textContent='복사 완료';clearTimeout(b._t);b._t=setTimeout(()=>b.textContent='OOC 복사',1800)};
+  try{await navigator.clipboard.writeText(OOC);done()}catch(e){const t=document.createElement('textarea');t.value=OOC;t.setAttribute('readonly','');t.style.cssText='position:fixed;top:0;opacity:0';document.body.appendChild(t);t.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}t.remove();ok?done():toast('복사하지 못했어요. "내용 보기"에서 직접 복사해 주세요')}};
+$('peekOoc').onclick=e=>{const p=$('ooc'),open=p.hidden;p.hidden=!open;e.currentTarget.textContent=open?'내용 닫기':'내용 보기';e.currentTarget.setAttribute('aria-expanded',String(open))};
+
+const clean=l=>String(l).replace(/\*\*|__|`/g,'').replace(/^\s*(?:>\s*)?(?:[-•·▪◦]\s+)?/,'').replace(/^#{1,6}\s+/,'').trim();
+const unq=v=>String(v).trim().replace(/^["'“”‘’「『]+|["'“”‘’」』]+$/g,'').trim();
+const denum=l=>l.replace(/^(?:\(?\d{1,2}[.)]|[①-⑳])\s*/,'');
+function parse(text){
+  const o={},items=[];let inItems=false;
+  for(const raw of String(text).split(/\r?\n/)){
+    if(/^\s*```/.test(raw)||/^\s*(-{3,}|\*{3,}|_{3,}|={3,})\s*$/.test(raw))continue;
+    let l=clean(raw).replace(/^\*?\[?\s*OOC.*$/i,'').replace(/^\]?\*?$/,'');if(!l)continue;
+    l=l.replace(/^\*\s+(?=(?:제목|이름|날짜|CASHIER|품목|합계|포인트))/i,'');
+    if(/^■/.test(l))continue;
+    let m;
+    if((m=l.match(/^제목\s*[:：]\s*(.*)$/))){o.title=unq(m[1]);inItems=false;continue}
+    if((m=l.match(/^이름\s*[:：]\s*(.*)$/))){o.names=unq(m[1]).replace(/\s+[xX✕×*]\s+/g,' × ').toUpperCase();inItems=false;continue}
+    if((m=l.match(/^날짜\s*[:：]\s*(.*)$/))){o.date=unq(m[1]).replace(/[(),]/g,' ').replace(/\s+/g,' ').trim().toUpperCase();inItems=false;continue}
+    if((m=l.match(/^CASHIER\s*[:：]\s*(.*)$/i))){const v=unq(m[1]).replace(/^NO\.?\s*/i,'').trim();o.cashier=v?'No. '+v:'';inItems=false;continue}
+    if((m=l.match(/^(?:합계|TOTAL|총액|코멘트)\s*[:：]\s*(.*)$/i))){o.totalText=unq(m[1]);inItems=false;continue}
+    if((m=l.match(/^(?:포인트\s*색|색|컬러|color)\s*[:：]\s*(.*)$/i))){const h=hex(m[1]);if(h)o.accent=h;inItems=false;continue}
+    if(/^품목\s*[:：]?\s*$/.test(l)){inItems=true;continue}
+    if((m=l.match(/^품목\s*[:：]\s*(.+)$/))){items.push(m[1]);continue}
+    if(hasPipe(l)||inItems){items.push(l);continue}
+  }
+  const rows=items.map(x=>{const t=denum(clean(x));if(!hasPipe(t))return unq(t);const ps=splitPipe(t).map(v=>v.trim());ps[0]=unq(denum(ps[0].replace(/^\*\s*/,'').replace(/^품목\s*[:：]\s*/,'')));return ps.join(' | ')}).filter(Boolean);
+  if(rows.length)o.text=rows.join('\n');
+  return o;
+}
+function applySrc(){const t=$('src').value;if(!t.trim()){toast('붙여 넣은 글이 없어요');return}
+  const o=parse(t),keys=Object.keys(o);if(!keys.length){toast('양식을 찾지 못했어요. "제목:" "품목:" 줄이 있는지 봐 주세요');return}
+  const old={};keys.forEach(k=>{old[k]=S[k];S[k]=o[k]});syncUI();schedule();
+  toast('영수증에 넣었어요','되돌리기',()=>{Object.assign(S,old);syncUI();schedule()})}
+$('apply').onclick=applySrc;
+$('src').addEventListener('paste',()=>setTimeout(applySrc,0));
+$('clearSrc').onclick=()=>{$('src').value='';$('src').focus()};
+$('resetAll').onclick=()=>{const old={...S};S={...DEF};syncUI();schedule();toast('처음 상태로 돌렸어요','되돌리기',()=>{S=old;syncUI();schedule()})};
+
+/* ---------- 이미지 저장 ---------- */
+const FONT_FILES={'Pretendard':[['fonts/PretendardVariable.woff2','45 920','normal']],'Nanum Gothic':[['fonts/NanumGothic.woff2','400','normal'],['fonts/NanumGothicBold.woff2','700','normal']],'Nanum Myeongjo':[['fonts/NanumMyeongjo.woff2','400','normal'],['fonts/NanumMyeongjoBold.woff2','700','normal']],'Paperlogy':[['fonts/Paperlogy-4Regular.woff2','400','normal'],['fonts/Paperlogy-7Bold.woff2','700','normal']]};
+const fontData={};
+const blobToDataURL=b=>new Promise((r,j)=>{const f=new FileReader();f.onload=()=>r(f.result);f.onerror=j;f.readAsDataURL(b)});
+function fontFacesFor(fam){const out=[];for(const sh of document.styleSheets){let rules;try{rules=sh.cssRules}catch(e){continue}for(const r of rules){if(r.type!==5)continue;const f=r.style.getPropertyValue('font-family').replace(/['"]/g,'').trim();if(f!==fam)continue;const m=r.style.getPropertyValue('src').match(/url\(["']?([^"')]+)["']?\)/);if(m)out.push([m[1],r.style.getPropertyValue('font-weight')||'400',r.style.getPropertyValue('font-style')||'normal'])}}return out}
+async function embeddedFonts(){
+  const fams=new Set(['Pretendard','Nanum Gothic','Cormorant Garamond',S.titleFont]);let css='';
+  for(const f of fams){const files=FONT_FILES[f]||fontFacesFor(f);const seen=new Set();for(const [url,w,st] of files){if(seen.has(url))continue;seen.add(url);try{if(!fontData[url]){const res=await fetch(url);if(!res.ok)throw 0;fontData[url]=(await blobToDataURL(await res.blob())).replace(/^data:[^;]*;/,'data:font/woff2;')}css+=`@font-face{font-family:'${f}';src:url(${fontData[url]}) format('woff2');font-weight:${w};font-style:${st};}`}catch(e){}}}
+  return css}
+async function ensureFonts(){const tx=($('card').innerText||'가')+'가나다ABC123';await Promise.all([S.titleFont,'Nanum Gothic','Cormorant Garamond','Pretendard'].flatMap(f=>['400','600','700'].map(w=>document.fonts.load(`${w} 30px "${f}"`,tx).catch(()=>{}))));await document.fonts.ready}
+async function renderExact(){
+  const card=$('card'),W=card.offsetWidth,H=card.offsetHeight,scale=1200/W;
+  const clone=card.cloneNode(true);clone.style.margin='0';clone.style.width=W+'px';
+  let css=[...document.querySelectorAll('style')].map(x=>x.textContent).join('\n').replace(/@font-face\s*\{[^}]*\}/g,'');
+  css=(await embeddedFonts())+css;
+  const xml=new XMLSerializer().serializeToString(clone);
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${W*scale}" height="${H*scale}" viewBox="0 0 ${W} ${H}"><foreignObject x="0" y="0" width="${W}" height="${H}"><div xmlns="http://www.w3.org/1999/xhtml" style="width:${W}px;height:${H}px;margin:0;padding:0"><style><![CDATA[${css.replace(/\]\]>/g,'')}]]></style>${xml}</div></foreignObject></svg>`;
+  const img=new Image();img.decoding='sync';
+  await new Promise((r,j)=>{img.onload=r;img.onerror=()=>j(new Error('svg'));img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)});
+  try{await img.decode()}catch(e){}
+  const c=document.createElement('canvas');c.width=Math.round(W*scale);c.height=Math.round(H*scale);const x=c.getContext('2d');
+  x.drawImage(img,0,0,c.width,c.height);await new Promise(r=>setTimeout(r,150));x.clearRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);
+  return await new Promise((r,j)=>{try{c.toBlob(b=>b?r(b):j(new Error('blob')),'image/png')}catch(e){j(e)}});
+}
+async function renderPNG(){
+  await ensureFonts();
+  try{return await renderExact()}catch(err){console.warn('exact render failed',err)}
+  if(typeof html2canvas!=='function')throw new Error('이미지를 만들지 못했어요. 새로고침해 주세요.');
+  const card=$('card');const canvas=await html2canvas(card,{backgroundColor:null,scale:1200/card.offsetWidth,useCORS:true,logging:false});
+  toast('일부 꾸밈이 빠질 수 있는 호환 방식으로 저장했어요');
+  return await new Promise(r=>canvas.toBlob(r,'image/png'));
+}
+let busy=false,lastURL='';
+$('save').onclick=async()=>{if(busy)return;busy=true;toast('이미지를 만드는 중…');
+  try{const blob=await renderPNG();if(lastURL)URL.revokeObjectURL(lastURL);lastURL=URL.createObjectURL(blob);
+    $('outImg').src=lastURL;$('dl').href=lastURL;$('modal').hidden=false;$('toast').classList.remove('on')}
+  catch(e){toast(e.message||'이미지를 만들지 못했어요')}finally{busy=false}};
+$('copyImg').onclick=async()=>{if(busy)return;busy=true;toast('이미지를 만드는 중…');
+  try{const blob=await renderPNG();await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);toast('클립보드에 복사했어요')}
+  catch(e){toast('이 화면에서는 복사가 막혀 있어요. "이미지 저장"을 써 주세요')}finally{busy=false}};
+$('closeModal').onclick=()=>{$('modal').hidden=true};
+$('modal').addEventListener('click',e=>{if(e.target.id==='modal')$('modal').hidden=true});
+addEventListener('keydown',e=>{if(e.key==='Escape')$('modal').hidden=true});
+
+/* ---------- 알림 ---------- */
+let tT=0;function toast(m,act,fn){$('toastT').textContent=m;const b=$('toastB');b.hidden=!act;if(act){b.textContent=act;b.onclick=()=>{fn();$('toast').classList.remove('on')}}$('toast').classList.add('on');clearTimeout(tT);tT=setTimeout(()=>$('toast').classList.remove('on'),act?6000:2600)}
+
+syncUI();render();
+document.fonts&&document.fonts.ready.then(fit);
+</script>
+</body>
+</html>
